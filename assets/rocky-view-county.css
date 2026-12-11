@@ -68,7 +68,7 @@
 .places{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin-top:21px;list-style:none}
 .places li{border:1px solid #546581;border-radius:3px;padding:5px 11px;color:white;font-size:13px}
 .estimate-card{background:var(--mid);border:1px solid #3e5069;border-top:3px solid var(--gold);border-radius:5px;padding:26px 28px}
-.estimate-card p{margin-top:9px;font-size:14px}
+.estimate-card p{margin:9px 0 0;font:inherit;color:inherit}
 .estimate-card .actions{margin-top:17px}
 .estimate-card .link{color:white;border-color:#62738c}
 .estimate-card .link:hover{border-color:var(--gold)}
@@ -160,3 +160,6 @@
   .rocky-view .split-copy {grid-row:1}
   .rocky-view .split .detail-photo {height:clamp(225px,55vw,360px)}
 }
+
+.rocky-view .map-section {padding-block-end:clamp(18px,2vw,28px)}
+.rocky-view .map-section + #faq {padding-block-start:clamp(18px,2vw,28px)}
