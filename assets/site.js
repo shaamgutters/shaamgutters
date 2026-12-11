@@ -3,6 +3,16 @@
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('primary-nav');
   const desktop = window.matchMedia('(min-width: 981px)');
+
+  const rockyViewPath = '/service-areas/rocky-view-county/';
+  const foothillsLink = nav?.querySelector('.nav-dropdown a[href="/service-areas/foothills-county/"]');
+  if (foothillsLink && !nav.querySelector('a[href="' + rockyViewPath + '"]')) {
+    const rockyViewLink = document.createElement('a');
+    rockyViewLink.href = rockyViewPath;
+    rockyViewLink.textContent = 'Rocky View County';
+    foothillsLink.after(rockyViewLink);
+  }
+
   function closeNav() {
     if (!nav || !toggle) return;
     nav.dataset.open = 'false';
