@@ -56,12 +56,12 @@
 .service h3{font-size:29px}
 .service p{color:var(--muted);font-size:14px;margin:9px 0 14px}
 .service .link{align-self:flex-start;margin-top:auto}
-.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:62px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:62px}
 .detail-photo{width:100%;height:415px;object-fit:cover;object-position:50% 42%;border-radius:5px}
 .split-copy>p:not(.eyebrow){color:var(--muted);margin-top:14px}
 .checklist{padding:0;margin-top:19px;list-style:none}
-.checklist li{border-top:1px solid var(--line);display:grid;grid-template-columns:18px 1fr;gap:10px;padding:11px 0;font-size:14px;color:var(--muted)}
-.checklist li::before{content:"✓";color:var(--ochre);font-weight:700}
+.checklist li{border-top:1px solid var(--line);border-bottom:0;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:11px 0;font-size:14px;line-height:1.65;color:var(--muted)}
+.checklist li::before{content:"✓";position:static;color:var(--ochre);font-weight:700}
 .checklist strong{color:var(--navy)}
 .area-layout{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:56px}
 .area-text>p:not(.eyebrow){margin-top:14px}
@@ -129,7 +129,7 @@
 @media (max-width: 620px) {
 .rocky-view {
   .wrap{width:calc(100% - 32px)}
-  .hero .wrap,.split,.area-layout,.faq-layout{grid-template-columns:1fr}
+  .hero .wrap,.area-layout,.faq-layout{grid-template-columns:1fr}
   .hero .wrap{padding-block:35px 42px}
   .hero h1{font-size:clamp(40px,10vw,58px)}
   .hero .lead{font-size:15px}
@@ -146,8 +146,6 @@
   .section-head>p{margin-top:10px}
   .service-grid{grid-template-columns:1fr}
   .service img{height:180px}
-  .detail-photo{height:265px}
-  .split-copy{grid-row:1}
   .estimate-card{padding:19px}
 }
 }
@@ -155,4 +153,10 @@
 @media (max-width: 620px) {
   .rocky-view .map-section iframe {height:360px}
   .rocky-view .trust-item:nth-child(2) {border-right:0}
+}
+
+@media (max-width: 760px) {
+  .rocky-view .split {grid-template-columns:minmax(0,1fr)}
+  .rocky-view .split-copy {grid-row:1}
+  .rocky-view .split .detail-photo {height:clamp(225px,55vw,360px)}
 }
