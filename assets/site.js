@@ -13,6 +13,16 @@
     foothillsLink.after(rockyViewLink);
   }
 
+  const airdriePath = "/service-areas/airdrie/";
+  const rockyViewAnchor = nav?.querySelector('.nav-dropdown a[href="/service-areas/rocky-view-county/"]');
+  if (rockyViewAnchor && !nav.querySelector('a[href="' + airdriePath + '"]')) {
+    const airdrieLink = document.createElement("a");
+    airdrieLink.href = airdriePath;
+    airdrieLink.textContent = "Airdrie";
+    if (window.location.pathname === airdriePath) airdrieLink.setAttribute("aria-current", "page");
+    rockyViewAnchor.after(airdrieLink);
+  }
+
   function closeNav() {
     if (!nav || !toggle) return;
     nav.dataset.open = 'false';
