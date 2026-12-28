@@ -23,6 +23,16 @@
     rockyViewAnchor.after(airdrieLink);
   }
 
+  const okotoksPath = "/service-areas/okotoks/";
+  const airdrieAnchor = nav?.querySelector('.nav-dropdown a[href="/service-areas/airdrie/"]');
+  if (airdrieAnchor && !nav.querySelector('a[href="' + okotoksPath + '"]')) {
+    const okotoksLink = document.createElement("a");
+    okotoksLink.href = okotoksPath;
+    okotoksLink.textContent = "Okotoks";
+    if (window.location.pathname === okotoksPath) okotoksLink.setAttribute("aria-current", "page");
+    airdrieAnchor.after(okotoksLink);
+  }
+
   function closeNav() {
     if (!nav || !toggle) return;
     nav.dataset.open = 'false';
